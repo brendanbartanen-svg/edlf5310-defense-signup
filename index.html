@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Oral defense sign-up</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --text: #1d1f21;
+    --muted: #55595e;
+    --border: #cfd2d6;
+    --accent: #23395d;
+    --accent-text: #ffffff;
+    --accent-soft: #e6ebf3;
+    --disabled-bg: #eeeff1;
+    --disabled-text: #6b7076;
+    --error-bg: #fbeceb;
+    --error-border: #b3261e;
+    --error-text: #7a1a14;
+    --focus: #1a5fd0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141618;
+      --surface: #1d2023;
+      --text: #e8e9ea;
+      --muted: #a9adb2;
+      --border: #3a3f45;
+      --accent: #a9c1e8;
+      --accent-text: #10161f;
+      --accent-soft: #24303f;
+      --disabled-bg: #24272b;
+      --disabled-text: #8b9096;
+      --error-bg: #3a1d1b;
+      --error-border: #f2a39c;
+      --error-text: #f7c9c4;
+      --focus: #8ab4ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  header h1 { font-size: 1.5rem; line-height: 1.25; margin: 0; }
+  header p { margin: .25rem 0 0; color: var(--muted); }
+  .intro { margin: 1.25rem 0 1.5rem; }
+  .intro p { margin: 0 0 .75rem; }
+  .intro ul { margin: 0 0 .75rem; padding-left: 1.25rem; }
+  .intro li { margin: .2rem 0; }
+  #app { min-height: 24rem; }
+  h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
+  h3 { font-size: 1rem; margin: 1.25rem 0 .5rem; }
+  h2:focus, h3:focus { outline: none; }
+  h2:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    margin: 0 0 1.5rem;
+  }
+  .card p { margin: .75rem 0 0; }
+  dl.times { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; }
+  dl.times dt { color: var(--muted); }
+  dl.times dd { margin: 0; font-weight: 600; }
+  @media (max-width: 22rem) {
+    dl.times { grid-template-columns: 1fr; gap: 0; }
+    dl.times dd { margin-bottom: .4rem; }
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  button {
+    font: inherit;
+    min-height: 2.75rem;
+    padding: .5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+  button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  button:disabled { cursor: default; }
+  button[aria-busy="true"] { opacity: .85; }
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr)); gap: .5rem; }
+  .slot { width: 100%; padding: .4rem .5rem; text-align: center; line-height: 1.2; }
+  .slot .st { display: block; font-size: .8rem; }
+  .slot:not(:disabled):hover { background: var(--accent-soft); }
+  .slot:disabled { background: var(--disabled-bg); color: var(--disabled-text); border-color: var(--border); }
+  .slot.mine:disabled { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+  .alert {
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-text);
+    border-radius: 6px;
+    padding: .75rem 1rem;
+    margin: 0 0 1rem;
+  }
+  .alert:empty { display: none; }
+  .notice { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; }
+  .muted { color: var(--muted); }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Oral defense sign-up</h1>
+    <p>EDLF 5310 · Fall 2026</p>
+  </header>
+
+  <section class="intro" aria-label="How it works">
+    <p>Pick one 30-minute slot for your oral defense. Your defense time also sets your Expert Trial window.</p>
+    <ul>
+      <li>The Trial opens on Canvas at 6:00 pm three days before your defense.</li>
+      <li>It is due 48 hours later, at 6:00 pm the day before your defense.</li>
+    </ul>
+    <p>Sign up by Tuesday, Dec 8 at 9:00 am.</p>
+    <p>Example: a defense on Wednesday, Dec 16 means the Trial opens Sunday, Dec 13 at 6:00 pm and is due Tuesday, Dec 15 at 6:00 pm.</p>
+    <p>Defenses are in person in Ridley 262.</p>
+    <p>All times are Eastern.</p>
+  </section>
+
+  <main id="app" aria-live="polite">
+    <div id="alert" class="alert" role="alert"></div>
+    <div id="view"><p class="muted">Loading…</p></div>
+  </main>
+  <noscript><p class="notice">This page needs JavaScript.</p></noscript>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TZ = 'America/New_York';
+  var MSG = {
+    unknown_link: 'This link is not recognized. Use the personal link from your Canvas message. If it still fails, email Professor Bartanen.',
+    slot_taken: 'That time was just taken. Pick another.',
+    slot_closed: 'That time can no longer be booked because its Trial window opens in less than 12 hours.',
+    booking_locked: 'Your times are final. To request a change, email Professor Bartanen.',
+    registration_closed: 'Sign-up closed on Tuesday, Dec 8 at 9:00 am. Email Professor Bartanen.',
+    network: 'Could not reach the sign-up server. Check your connection and try again.',
+    not_open: 'Sign-up is not open yet.'
+  };
+
+  var API = typeof window.SIGNUP_API === 'string' ? window.SIGNUP_API.trim() : '';
+  var K = new URLSearchParams(location.search).get('k') || '';
+
+  var view = document.getElementById('view');
+  var alertBox = document.getElementById('alert');
+
+  // ui: {state, mode: 'list'|'confirm', changing, cancelAsk, selected, busy}
+  var ui = { state: null, mode: 'list', changing: false, cancelAsk: false, selected: null, busy: false };
+
+  /* ---------- formatting: always Eastern, whatever the device zone ---------- */
+  var fDay = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'long', month: 'short', day: 'numeric' });
+  var fTime = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true });
+  function clock(d) {
+    return fTime.format(d).replace(/[  ]/g, ' ').replace('AM', 'am').replace('PM', 'pm');
+  }
+  function dayName(iso) { return fDay.format(new Date(iso)); }
+  function dayTime(iso) { var d = new Date(iso); return fDay.format(d) + ', ' + clock(d); }
+  function timeOnly(iso) { return clock(new Date(iso)); }
+
+  /* ---------- DOM helpers ---------- */
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var a in attrs) {
+      if (a === 'text') n.textContent = attrs[a];
+      else if (a === 'class') n.className = attrs[a];
+      else if (a.slice(0, 2) === 'on') n.addEventListener(a.slice(2), attrs[a]);
+      else if (attrs[a] === true) n.setAttribute(a, '');
+      else if (attrs[a] !== false && attrs[a] != null) n.setAttribute(a, attrs[a]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function times(defense, open, due) {
+    return el('dl', { class: 'times' }, [
+      el('dt', { text: 'Defense' }), el('dd', { text: dayTime(defense) }),
+      el('dt', { text: 'Trial opens' }), el('dd', { text: dayTime(open) }),
+      el('dt', { text: 'Trial due' }), el('dd', { text: dayTime(due) })
+    ]);
+  }
+  function showError(text) {
+    alertBox.textContent = text || '';
+  }
+  function focusLater(node) { if (node) setTimeout(function () { node.focus(); }, 0); }
+
+  /* ---------- API ---------- */
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function call(body) {
+    var attempt = 0;
+    var delays = [500, 1000, 2000, 4000, 6000];
+    function once() {
+      return fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        redirect: 'follow',
+        cache: 'no-store'
+      }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (res) {
+        if (res && res.ok === false && res.error === 'busy' && attempt < delays.length) {
+          var wait = delays[attempt++] + Math.floor(Math.random() * 400);
+          return sleep(wait).then(once);
+        }
+        return res;
+      });
+    }
+    return once().catch(function () { return { ok: false, error: 'network' }; });
+  }
+
+  function errorText(res) {
+    return MSG[res && res.error] || MSG.network;
+  }
+
+  /* ---------- rendering ---------- */
+  function render(focusTarget) {
+    var s = ui.state;
+    view.textContent = '';
+    if (!s) return;
+    var b = s.booking;
+    var toFocus = null;
+
+    if (b && ui.mode !== 'confirm') {
+      var cardTitle = el('h2', { tabindex: '-1', id: 'card-title', text: 'Your times' });
+      var card = el('section', { class: 'card', 'aria-labelledby': 'card-title' }, [
+        cardTitle,
+        times(b.defense_start, b.trial_open, b.trial_due),
+        el('p', { text: b.invites === 'sent'
+          ? 'Two calendar invites were sent to ' + s.student.email + ': one for your defense and one for the time your Trial opens.'
+          : 'Your time is saved. The calendar invites have not been sent yet; they will follow.' }),
+        el('p', { text: b.canvas_ready
+          ? 'Canvas is set to open your Trial at this time.'
+          : 'Canvas will be set to open your Trial at this time. This page will confirm once it is set.' })
+      ]);
+      var regOpen = s.rules.registration_open !== false;
+      var movesOpen = regOpen || s.rules.allow_moves_after_deadline !== false;
+      if (b.locked || !movesOpen) {
+        card.appendChild(el('p', { text: 'Your times are final. To request a change, email Professor Bartanen.' }));
+      } else if (!regOpen) {
+        // After the registration deadline: moves only, no cancel.
+        var changeOnly = el('button', { type: 'button', id: 'btn-change', 'aria-expanded': ui.changing ? 'true' : 'false',
+          'aria-controls': 'slot-section', text: 'Change time', onclick: function () {
+            ui.changing = !ui.changing; showError(''); render(ui.changing ? 'slots' : 'change');
+          } });
+        card.appendChild(el('p', { text: 'You can change your time until ' + dayTime(b.change_deadline) + '. After that, email Professor Bartanen.' }));
+        card.appendChild(el('div', { class: 'actions' }, [changeOnly]));
+        if (focusTarget === 'change') toFocus = changeOnly;
+      } else {
+        card.appendChild(el('p', { text: 'You can change or cancel until ' + dayTime(b.change_deadline) + '. After that, email Professor Bartanen.' }));
+        if (ui.cancelAsk) {
+          var yes = el('button', { type: 'button', class: 'primary', text: 'Yes, cancel', onclick: doCancel });
+          card.appendChild(el('p', { id: 'cancel-q', text: 'Cancel your defense time? Your Trial window will be removed too.' }));
+          card.appendChild(el('div', { class: 'actions', role: 'group', 'aria-labelledby': 'cancel-q' }, [
+            yes,
+            el('button', { type: 'button', text: 'Keep it', onclick: function () { ui.cancelAsk = false; render('cancel'); } })
+          ]));
+          if (focusTarget === 'cancelAsk') toFocus = yes;
+        } else {
+          var changeBtn = el('button', { type: 'button', id: 'btn-change', 'aria-expanded': ui.changing ? 'true' : 'false',
+            'aria-controls': 'slot-section', text: 'Change time', onclick: function () {
+              ui.changing = !ui.changing; showError(''); render(ui.changing ? 'slots' : 'change');
+            } });
+          var cancelBtn = el('button', { type: 'button', id: 'btn-cancel', text: 'Cancel booking', onclick: function () {
+            ui.cancelAsk = true; ui.changing = false; showError(''); render('cancelAsk');
+          } });
+          card.appendChild(el('div', { class: 'actions' }, [changeBtn, cancelBtn]));
+          if (focusTarget === 'change') toFocus = changeBtn;
+          if (focusTarget === 'cancel') toFocus = cancelBtn;
+        }
+      }
+      view.appendChild(card);
+      if (focusTarget === 'card') toFocus = cardTitle;
+    }
+
+    if (ui.mode === 'confirm' && ui.selected) {
+      var sl = findSlot(ui.selected);
+      if (!sl) { ui.mode = 'list'; return render(); }
+      var title = el('h2', { tabindex: '-1', id: 'confirm-title', text: 'You are choosing' });
+      var confirmBtn = el('button', { type: 'button', class: 'primary', id: 'btn-confirm', text: ui.busy ? 'Saving…' : 'Confirm this time',
+        'aria-busy': ui.busy ? 'true' : 'false', disabled: ui.busy, onclick: doBook });
+      view.appendChild(el('section', { class: 'card', 'aria-labelledby': 'confirm-title' }, [
+        title,
+        times(sl.start, sl.trial_open, sl.trial_due),
+        el('div', { class: 'actions' }, [
+          confirmBtn,
+          el('button', { type: 'button', text: 'Back', disabled: ui.busy, onclick: function () {
+            var id = ui.selected; ui.mode = 'list'; render('slot:' + id);
+          } })
+        ])
+      ]));
+      if (focusTarget === 'confirm') toFocus = title;
+      if (focusTarget === 'confirmBtn') toFocus = confirmBtn;
+    } else if (!b && s.rules.registration_open === false) {
+      view.appendChild(el('p', { class: 'notice', text: MSG.registration_closed }));
+    } else if (!b || (ui.changing && !b.locked)) {
+      var sec = el('section', { id: 'slot-section', 'aria-labelledby': 'slots-title' }, [
+        el('h2', { id: 'slots-title', tabindex: '-1', text: 'Available times' })
+      ]);
+      s.days.forEach(function (day) {
+        if (!day.slots.length) return;
+        var hid = 'd-' + day.date;
+        sec.appendChild(el('h3', { id: hid, text: dayName(day.slots[0].start) }));
+        var grid = el('div', { class: 'slots', role: 'group', 'aria-labelledby': hid });
+        day.slots.forEach(function (x) {
+          var label = timeOnly(x.start);
+          var extra = x.status === 'taken' ? 'taken' : x.status === 'closed' ? 'closed' : x.status === 'mine' ? 'your time' : '';
+          var btn = el('button', {
+            type: 'button', class: 'slot' + (x.status === 'mine' ? ' mine' : ''), 'data-slot': x.id,
+            disabled: x.status !== 'open',
+            'aria-label': dayName(x.start) + ', ' + label + (extra ? ', ' + extra : ''),
+            onclick: function () { ui.selected = x.id; ui.mode = 'confirm'; showError(''); render('confirm'); }
+          }, [label, extra ? el('span', { class: 'st', text: extra }) : null]);
+          grid.appendChild(btn);
+          if (focusTarget === 'slot:' + x.id) toFocus = btn;
+        });
+        sec.appendChild(grid);
+      });
+      view.appendChild(sec);
+      if (focusTarget === 'slots') toFocus = sec.querySelector('h2');
+    }
+    focusLater(toFocus);
+  }
+
+  function findSlot(id) {
+    var days = (ui.state && ui.state.days) || [];
+    for (var i = 0; i < days.length; i++) for (var j = 0; j < days[i].slots.length; j++) {
+      if (days[i].slots[j].id === id) return days[i].slots[j];
+    }
+    return null;
+  }
+
+  function fatal(text) {
+    showError('');
+    view.textContent = '';
+    view.appendChild(el('p', { class: 'notice', text: text }));
+  }
+
+  /* ---------- actions ---------- */
+  function load() {
+    if (!API) return fatal(MSG.not_open);
+    if (!K) return fatal(MSG.unknown_link);
+    call({ action: 'state', k: K }).then(function (res) {
+      if (res.ok) { ui.state = res; render(); }
+      else fatal(errorText(res));
+    });
+  }
+
+  function refreshAfterError(res, focus) {
+    var text = errorText(res);
+    if (res.error === 'unknown_link') return fatal(text);
+    return call({ action: 'state', k: K }).then(function (st) {
+      if (st.ok) ui.state = st;
+      ui.mode = 'list';
+      ui.busy = false;
+      render(focus);
+      // With no booking the closed notice already replaces the slot list.
+      if (res.error === 'registration_closed' && !(ui.state && ui.state.booking)) return;
+      showError(text);
+      alertBox.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function doBook() {
+    if (ui.busy || !ui.selected) return;
+    ui.busy = true;
+    render('confirmBtn');
+    call({ action: 'book', k: K, slot_id: ui.selected }).then(function (res) {
+      if (res.ok) {
+        ui.state = res; ui.busy = false; ui.mode = 'list'; ui.changing = false; ui.selected = null;
+        showError('');
+        render('card');
+        return;
+      }
+      if (res.error === 'slot_taken' || res.error === 'slot_closed' || res.error === 'slot_unknown' ||
+          res.error === 'booking_locked' || res.error === 'registration_closed') {
+        return refreshAfterError(res, 'slots');
+      }
+      ui.busy = false;
+      render('confirmBtn');
+      showError(errorText(res));
+    });
+  }
+
+  function doCancel() {
+    if (ui.busy) return;
+    ui.busy = true;
+    Array.prototype.forEach.call(view.querySelectorAll('button'), function (b) { b.disabled = true; });
+    call({ action: 'cancel', k: K }).then(function (res) {
+      ui.busy = false;
+      ui.cancelAsk = false;
+      if (res.ok) {
+        ui.state = res; ui.changing = false; showError('');
+        render('slots');
+        return;
+      }
+      if (res.error === 'booking_locked' || res.error === 'registration_closed') return refreshAfterError(res, 'card');
+      render('cancel');
+      showError(errorText(res));
+    });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
